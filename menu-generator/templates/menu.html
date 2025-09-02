@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机生成的菜单</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .category {
+            margin-bottom: 30px;
+        }
+        .category h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .items {
+            list-style-type: none;
+            padding: 0;
+        }
+        .items li {
+            padding: 8px 0;
+            font-size: 18px;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>随机生成的菜单</h1>
+
+        {% for category, items in menu.items() %}
+        <div class="category">
+            <h2>{{ category }}</h2>
+            <ul class="items">
+                {% for item in items %}
+                <li>• {{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+
+        <div class="button-container">
+            <a href="/generate"><button>再生成一份</button></a>
+            <a href="/"><button>返回首页</button></a>
+        </div>
+    </div>
+</body>
+</html>
